@@ -105,7 +105,6 @@ export class Header {
         this._document.documentElement.style.removeProperty('--header-height');
       });
 
-      // Let anchor scrolling settle before updating the URL from the viewport.
       fromEvent(this._document, 'scroll')
         .pipe(
           tap(() => this.isControlsOpen.set(false)),

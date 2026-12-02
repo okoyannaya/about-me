@@ -1,0 +1,9 @@
+<div class="text-cylinder no-select" aria-hidden="true">
+  <div class="text-cylinder__ring" [style.--character-count]="characters.length">
+    @for (character of characters; track $index; let index = $index) {
+      <span class="text-cylinder__character" [style.--character-index]="index">
+        {{ character }}
+      </span>
+    }
+  </div>
+</div>

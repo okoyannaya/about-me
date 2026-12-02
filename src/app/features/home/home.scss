@@ -17,11 +17,6 @@
   }
 }
 
-.home-section--about {
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
-  gap: clamp(24px, 5vw, 80px);
-}
-
 .home-section__content {
   max-width: 760px;
 }
