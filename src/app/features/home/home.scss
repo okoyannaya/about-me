@@ -26,13 +26,6 @@
   letter-spacing: 0.16em;
 }
 
-h1,
-h2 {
-  margin-block: 16px;
-  font-size: clamp(2rem, 6vw, 5rem);
-  line-height: 1;
-}
-
 p {
   font-size: clamp(1rem, 2vw, 1.25rem);
   line-height: 1.7;
