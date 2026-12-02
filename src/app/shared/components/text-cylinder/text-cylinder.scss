@@ -1,15 +1,18 @@
+@use 'breakpoints' as *;
+
 :host {
   display: block;
+  width: 100%;
   overflow: hidden;
 }
 
 .text-cylinder {
-  --cylinder-radius: clamp(170px, 24vw, 300px);
+  --cylinder-radius: clamp(170px, 16vw, 260px);
 
   display: grid;
   place-items: center;
   min-height: clamp(360px, 55vh, 560px);
-  perspective: 900px;
+  perspective: 800px;
 }
 
 .text-cylinder__ring {
@@ -17,7 +20,7 @@
   width: 1ch;
   height: clamp(2rem, 5vw, 4rem);
   transform-style: preserve-3d;
-  animation: rotate-text-cylinder 18s linear infinite reverse;
+  animation: rotate-text-cylinder 26s linear infinite reverse;
 }
 
 .text-cylinder__character {
@@ -29,7 +32,7 @@
   backface-visibility: visible;
   color: var(--text-100);
   font-weight: 600;
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: min(3rem, calc(2 * pi * var(--cylinder-radius) / var(--character-count) / 0.66));
   line-height: 1;
   text-align: center;
 }
@@ -44,11 +47,11 @@
   }
 }
 
-@media (width <= 600px) {
+@include breakpoint(tablet) {
   .text-cylinder {
     --cylinder-radius: 190px;
 
-    min-height: 400px;
+    min-height: 124px;
     perspective: 800px;
   }
 }
