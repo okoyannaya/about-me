@@ -7,13 +7,10 @@ import {
   inject,
 } from '@angular/core';
 
-import { CharacterCylinder } from '@components/character-cylinder/character-cylinder';
-
 import { AnalyticsService } from '@services/analytics.service';
 
 @Component({
   selector: 'app-home',
-  imports: [CharacterCylinder],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

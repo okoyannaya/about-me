@@ -37,6 +37,7 @@ const PAGE_MATCH_OPTIONS: IsActiveMatchOptions = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.is-open]': 'isControlsOpen()',
+    '(document:click)': 'closeControlsOnOutsideClick($event)',
   },
 })
 export class Header {
@@ -105,7 +106,6 @@ export class Header {
         this._document.documentElement.style.removeProperty('--header-height');
       });
 
-      // Let anchor scrolling settle before updating the URL from the viewport.
       fromEvent(this._document, 'scroll')
         .pipe(
           tap(() => this.isControlsOpen.set(false)),
@@ -122,6 +122,12 @@ export class Header {
 
   protected toggleControls(): void {
     this.isControlsOpen.update((isOpen) => !isOpen);
+  }
+
+  protected closeControlsOnOutsideClick(event: MouseEvent): void {
+    if (this.isControlsOpen() && !event.composedPath().includes(this._element.nativeElement)) {
+      this.isControlsOpen.set(false);
+    }
   }
 
   private _syncSectionFromScroll(): void {
