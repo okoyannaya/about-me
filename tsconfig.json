@@ -17,6 +17,7 @@
       "@features/*": ["./src/app/features/*"],
       "@layout/*": ["./src/app/layout/*"],
       "@components/*": ["./src/app/shared/components/*"],
+      "@directives/*": ["./src/app/shared/directives/*"],
       "@services/*": ["./src/app/shared/services/*"],
       "@icons/*": ["./src/app/shared/icons/*"],
       "@translations/*": ["./src/app/shared/translations/*"]

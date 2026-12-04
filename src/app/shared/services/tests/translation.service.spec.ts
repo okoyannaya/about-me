@@ -209,7 +209,7 @@ describe('TranslationService', () => {
         expect(value.trim(), prefix).not.toBe('');
         return [prefix];
       }
-      if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+      if (value === null || typeof value !== 'object') {
         throw new Error(`Недопустимый перевод по пути ${prefix}`);
       }
       const entries = Object.entries(value);
