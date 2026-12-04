@@ -1,0 +1,84 @@
+@use 'breakpoints' as *;
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  h1 {
+    color: var(--accent-50);
+  }
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+
+  div {
+    > p:first-child {
+      font-size: 26px;
+    }
+    > p:last-child {
+      font-size: 22px;
+    }
+  }
+
+  @include breakpoint(tablet) {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.creation-viewport {
+  --row-height: 1.4em;
+
+  display: inline-grid;
+  max-width: 100%;
+  height: var(--row-height);
+  overflow: hidden;
+  color: var(--accent-50);
+  vertical-align: top;
+}
+
+.creation-item {
+  grid-area: 1 / 1;
+  height: var(--row-height);
+  line-height: var(--row-height);
+  white-space: nowrap;
+
+  > span {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  &:not(:first-child) > span {
+    opacity: 0;
+  }
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    > span:first-child {
+      color: var(--accent-50);
+      font-weight: 700;
+      font-size: 34px;
+    }
+    > span:last-child {
+      color: var(--primary-50);
+      font-size: 14px;
+    }
+  }
+}
+
+@include breakpoint(mobile) {
+  h1 {
+    text-align: center;
+  }
+}

@@ -4,12 +4,12 @@
   display: block;
 }
 
-.home-section {
+section {
   box-sizing: border-box;
   display: grid;
   align-items: center;
   min-height: 100svh;
-  padding: clamp(32px, 8vw, 120px);
+  padding: 80px;
   border-bottom: 1px solid var(--primary-30);
 
   &:nth-of-type(even) {
@@ -31,8 +31,8 @@ p {
   line-height: 1.7;
 }
 
-@include breakpoint(tablet) {
-  .home-section--about {
-    grid-template-columns: minmax(0, 1fr);
+@include breakpoint(mobile) {
+  section {
+    padding: 16px;
   }
 }

@@ -1,3 +1,4 @@
+import { UpperCasePipe } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -7,10 +8,15 @@ import {
   inject,
 } from '@angular/core';
 
+import { About } from '@features/about/about';
+
+import { Reveal } from '@directives/reveal';
+
 import { AnalyticsService } from '@services/analytics.service';
 
 @Component({
   selector: 'app-home',
+  imports: [About, Reveal, UpperCasePipe],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +25,20 @@ export class Home {
   private readonly _analyticsService = inject(AnalyticsService);
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  protected readonly sections = [
+    {
+      id: 'technologies',
+      title: 'Angular · TypeScript · SCSS',
+      description: 'Здесь будет информация о технологиях и инструментах.',
+    },
+    {
+      id: 'work',
+      title: 'Опыт работы',
+      description: 'Здесь будет описание опыта и основных задач.',
+    },
+    { id: 'contact', title: 'Контакты', description: 'Здесь появятся ссылки для связи.' },
+  ];
 
   public constructor() {
     afterNextRender(() => {

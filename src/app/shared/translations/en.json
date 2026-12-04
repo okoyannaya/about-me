@@ -6,5 +6,27 @@
     "portfolio": "Portfolio",
     "contact": "Contact",
     "controls": "More"
+  },
+  "about": {
+    "title": "Frontend Developer",
+    "description": "I design stable architectures, make interfaces faster, and choose solutions that can scale without accumulating technical debt. I pay close attention to detail and move quickly from problem to solution. I'm also exploring backend development out of curiosity.",
+    "creation": {
+      "prefix": "I build",
+      "items": [
+        "interactive dashboards",
+        "flexible design systems",
+        "smooth web animations",
+        "real-time web applications",
+        "fast server-rendered applications",
+        "resilient client-side solutions",
+        "scalable frontend architectures"
+      ]
+    },
+    "stats": [
+      { "value": "5+", "label": "years in development" },
+      { "value": "25+", "label": "projects completed" },
+      { "value": "2000+", "label": "tasks completed" },
+      { "value": "∞", "label": "cups of coffee" }
+    ]
   }
 }

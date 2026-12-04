@@ -43,7 +43,7 @@ button {
   a,
   button {
     &:hover {
-      color: var(--accent-70);
+      color: var(--accent-60);
     }
 
     &:hover span:first-child {
@@ -57,7 +57,7 @@ button {
 }
 
 nav a.active {
-  color: var(--accent-70);
+  color: var(--accent-60);
 }
 
 button {
@@ -76,7 +76,7 @@ button {
 .identity-text {
   display: flex;
   flex-direction: column;
-  color: var(--text-90);
+  color: var(--accent-50);
   line-height: 1.2;
   white-space: nowrap;
 

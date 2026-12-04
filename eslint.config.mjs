@@ -38,6 +38,7 @@ export default defineConfig(
             { pattern: '@features/**', group: 'internal', position: 'before' },
             { pattern: '@layout/**', group: 'internal', position: 'before' },
             { pattern: '@components/**', group: 'internal', position: 'before' },
+            { pattern: '@directives/**', group: 'internal', position: 'before' },
             { pattern: '@services/**', group: 'internal', position: 'before' },
             { pattern: '@icons/**', group: 'internal', position: 'before' },
             { pattern: '@translations/**', group: 'internal', position: 'before' },
@@ -54,7 +55,6 @@ export default defineConfig(
             cjsExports: false,
             types: 'mixed',
           },
-          // Preserve the execution order of polyfills, registrations, and global styles.
           warnOnUnassignedImports: false,
         },
       ],
