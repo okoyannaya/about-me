@@ -1,6 +1,8 @@
 @use 'breakpoints' as *;
 
 :host {
+  --cylinder-rest-x: -9deg;
+
   display: block;
   width: 100%;
   overflow: hidden;
@@ -16,6 +18,9 @@
 }
 
 .text-cylinder__ring {
+  --cylinder-axis: rotateX(var(--tilt-x, var(--cylinder-rest-x)))
+    rotateZ(calc(-2deg + var(--tilt-z, 0deg)));
+
   position: relative;
   width: 1ch;
   height: clamp(2rem, 5vw, 4rem);
@@ -30,7 +35,7 @@
   transform: rotateY(calc(360deg / var(--character-count) * var(--character-index)))
     translateZ(var(--cylinder-radius));
   backface-visibility: visible;
-  color: var(--text-100);
+  color: var(--accent-50);
   font-weight: 600;
   font-size: min(3rem, calc(2 * pi * var(--cylinder-radius) / var(--character-count) / 0.66));
   line-height: 1;
@@ -39,11 +44,11 @@
 
 @keyframes rotate-text-cylinder {
   from {
-    transform: rotateX(-9deg) rotateZ(-2deg) rotateY(0deg);
+    transform: var(--cylinder-axis) rotateY(0deg);
   }
 
   to {
-    transform: rotateX(-9deg) rotateZ(-2deg) rotateY(360deg);
+    transform: var(--cylinder-axis) rotateY(360deg);
   }
 }
 
@@ -52,7 +57,6 @@
     --cylinder-radius: 190px;
 
     min-height: 124px;
-    perspective: 800px;
   }
 }
 
